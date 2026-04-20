@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Terrain {
+  id             String   @id @default(cuid())
+  ilot           String?
+  lot            String?
+  groupe         String?
+  secteur        String?
+  parcelle       Int?
+  superficie     Int?
+  titreFoncier   String?
+  tp             String?
+  numeroTitreProp String?
+  annee          Int?
+  pubJO          String?
+  dateJO         String?
+  etat           String?
+  type_imm       String?
+  possesseur     String?
+  contact        String?
+  email          String?
+  statut         String   @default("Non Occupé")
+  observations   String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([ilot, lot])
+}
+
+model RecentSearch {
+  id        String   @id @default(cuid())
+  ilot      String?
+  lot       String?
+  createdAt DateTime @default(now())
+}
