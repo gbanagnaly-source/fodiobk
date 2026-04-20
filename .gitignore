@@ -8,4 +8,4 @@
 .vercel
 *.tsbuildinfo
 next-env.d.ts
-"@ | Out-File -FilePath .gitignore -Encoding utf8
+"@ | Out-File -FilePath .gitignore -Encoding utf8 -NoNewline
